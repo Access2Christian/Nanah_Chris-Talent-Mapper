@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2 style="color: var(--emerald);">Academic Curriculum</h2>
+    <p>A rigorous, project-based path toward full-stack mastery.</p>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+        {% for m in modules %}
+        <div style="padding: 25px; border: 1px solid #eee; border-left: 5px solid var(--emerald);">
+            <h4 style="margin: 0; color: var(--slate);">Module 0{{ loop.index }}: {{ m }}</h4>
+            <p style="font-size: 0.85rem; color: #7f8c8d;">Comprehensive deep-dive into advanced backend concepts and industry standards.</p>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

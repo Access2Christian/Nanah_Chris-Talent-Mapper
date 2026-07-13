@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}Academy Portal{% endblock %}
+{% block content %}
+    <div style="text-align: center;">
+        <h1 style="font-size: 2.5rem; color: var(--navy);">The Architectural Elite</h1>
+        <p style="font-size: 1.1rem; color: #7f8c8d; max-width: 600px; margin: 0 auto 40px;">
+            Nanah_Chris Ventures provides the computational infrastructure for modern backend engineers. 
+            Join a network of professionals mastering Python, SQL, and System Design.
+        </p>
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('register') }}" class="btn">Establish Professional Profile</a>
+        {% else %}
+            <p>Welcome back, Senior Associate {{ current_user.name or current_user.email }}.</p>
+            <a href="{{ url_for('profile') }}" class="btn">Enter Directory</a>
+        {% endif %}
+        <div style="margin-top: 60px; display: flex; justify-content: space-around; border-top: 1px solid #eee; padding-top: 40px;">
+            <div><strong>98%</strong><br><small>Placement Rate</small></div>
+            <div><strong>500+</strong><br><small>Corporate Partners</small></div>
+            <div><strong>24/7</strong><br><small>Logic Support</small></div>
+        </div>
+    </div>
+{% endblock %}

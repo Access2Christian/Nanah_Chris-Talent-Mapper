@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block title %}Establish Profile{% endblock %}
+{% block content %}
+    <h2 style="color: var(--navy);">Personnel Onboarding</h2>
+    <p>Please provide your professional credentials to establish your identity in the Chris Ventures directory.</p>
+    
+    <form method="POST" style="max-width: 500px; margin-top: 30px;">
+        <label>Full Legal Name</label>
+        <input type="text" name="name" required placeholder="e.g. Pius Uzoma">
+        
+        <label>Strategic Course Path</label>
+        <select name="course" style="width: 100%; padding: 15px; margin: 10px 0; border: 1px solid #ddd; background: #fafafa;">
+            <option value="Python Backend Engineering">Python Backend Engineering</option>
+            <option value="Data Analytics & Intelligence">Data Analytics & Intelligence</option>
+            <option value="Cyber Security Operations">Cyber Security Operations</option>
+        </select>
+        
+        <label>Core Competencies (Comma Separated)</label>
+        <input type="text" name="skills" required placeholder="e.g. Flask, SQL, API Security">
+        
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn">Finalize Dossier</button>
+        </div>
+    </form>
+{% endblock %}

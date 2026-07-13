@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block title %}Dossier | {{ student.name }}{% endblock %}
+{% block content %}
+    <div style="border-left: 10px solid var(--navy); padding-left: 30px;">
+        <h1 style="margin: 0; color: var(--navy);">Personnel Dossier: {{ student.name }}</h1>
+        <p style="color: #7f8c8d; letter-spacing: 2px; font-size: 0.8rem;">ID: {{ student.id }} | HUB: {{ student.location }}</p>
+    </div>
+    
+    <div style="margin-top: 40px; background: #fdfdfd; padding: 30px; border: 1px solid #eee;">
+        <h3 style="margin-top: 0;">Professional Narrative</h3>
+        <p style="font-style: italic; color: #34495e;">"{{ student.biography }}"</p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px;">
+            <div>
+                <strong>Strategic Competencies:</strong>
+                <p>{{ student.skills }}</p>
+            </div>
+            <div>
+                <strong>Learning Path:</strong>
+                <p>{{ student.course }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <a href="{{ url_for('profile') }}" style="color: var(--slate); text-decoration: none;">← Return to Directory</a>
+    </div>
+{% endblock %}

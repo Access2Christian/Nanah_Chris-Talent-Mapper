@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nanah_Chris Ventures | Professional Infrastructure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* TUTOR'S NOTE: We use CSS Variables for a 'Single Source of Truth' on colors. 
+           Emerald (#00b894) represents growth; Slate (#2d3436) represents stability. */
+        :root { --emerald: #00b894; --slate: #2d3436; --silver: #dfe6e9; --white: #ffffff; }
+        
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: var(--slate); margin: 0; line-height: 1.6; }
+        
+        /* TUTOR'S NOTE: The Navigation bar uses Flexbox for professional alignment. */
+        nav { background: var(--slate); padding: 1rem 10%; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--emerald); }
+        nav .logo { color: var(--white); font-weight: 800; font-size: 1.3rem; letter-spacing: 1px; }
+        nav .links a { color: var(--silver); text-decoration: none; margin-left: 20px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; transition: 0.3s; }
+        nav .links a:hover { color: var(--emerald); }
+        
+        .container { max-width: 900px; margin: 50px auto; background: var(--white); padding: 40px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        
+        /* TUTOR'S NOTE: This 'pass-wrapper' is the secret to getting the eye inside the box. 
+           We set the parent to 'relative' and the icon to 'absolute'. */
+        .pass-wrapper { position: relative; width: 100%; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 1rem; }
+        
+        .toggle-icon { position: absolute; right: 15px; top: 20px; cursor: pointer; color: #999; z-index: 10; }
+        .toggle-icon:hover { color: var(--emerald); }
+
+        .btn { background: var(--emerald); color: white; padding: 12px 25px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: bold; font-size: 0.85rem; display: inline-block; transition: 0.3s; }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        footer { background: #e9ecef; padding: 30px 10%; margin-top: 60px; font-size: 0.85rem; text-align: center; color: #636e72; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">NANAH_CHRIS VENTURES</div>
+        <div class="links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('profile') }}">Directory</a>
+            <a href="{{ url_for('services') }}">Services</a>
+            <a href="{{ url_for('about') }}">About</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('logout') }}" style="color: #ff7675;">Sign Out</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Sign In</a>
+                <a href="{{ url_for('register') }}">Join Executive Path</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        Nanah_Chris Enterprise | Founder: Nanah Christian | Support: +234 907 370 3328
+    </footer>
+
+    <script>
+        /* TUTOR'S NOTE: This JavaScript function manipulates the DOM. 
+           It changes the 'type' attribute of the input field from password to text. */
+        function toggleVisibility(inputId, iconElement) {
+            const field = document.getElementById(inputId);
+            if (field.type === "password") {
+                field.type = "text";
+                iconElement.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                field.type = "password";
+                iconElement.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>

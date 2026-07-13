@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Talent Directory{% endblock %}
+{% block content %}
+    <h2 style="color: var(--navy); border-bottom: 2px solid var(--navy); padding-bottom: 10px;">Executive Talent Pool</h2>
+    <p>A categorized directory of learners currently navigating the Python Backend Path.</p>
+    
+    <table style="width: 100%; border-collapse: collapse; margin-top: 30px;">
+        <thead>
+            <tr style="text-align: left; background: #f8f9fa;">
+                <th style="padding: 15px;">Name</th>
+                <th style="padding: 15px;">Core Course</th>
+                <th style="padding: 15px;">Location</th>
+                <th style="padding: 15px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 15px; font-weight: 600;">{{ s.name }}</td>
+                <td style="padding: 15px;">{{ s.course }}</td>
+                <td style="padding: 15px; color: #7f8c8d;">{{ s.location }}</td>
+                <td style="padding: 15px;">
+                    <a href="{{ url_for('student_detail', user_id=s.id) }}" style="color: var(--navy); text-decoration: none; font-size: 0.8rem; font-weight: 700;">VIEW DOSSIER →</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
